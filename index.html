@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estación de Temperatura</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Monitorización en tiempo real</p>
+        <h1>Estación de Temperatura</h1>
+      </div>
+      <span id="status" class="status status--ok">● En línea</span>
+    </header>
+
+    <section class="cards">
+      <article class="card card--main">
+        <p class="card__label">Temperatura</p>
+        <p class="card__value"><span id="temp">--</span><span class="unit">°C</span></p>
+        <p class="card__hint" id="temp-hint">Esperando datos…</p>
+      </article>
+
+      <article class="card">
+        <p class="card__label">Humedad</p>
+        <p class="card__value card__value--sm"><span id="hum">--</span><span class="unit">%</span></p>
+      </article>
+
+      <article class="card">
+        <p class="card__label">Última lectura</p>
+        <p class="card__value card__value--sm" id="time">--:--:--</p>
+      </article>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-card__head">
+        <h2>Últimas lecturas</h2>
+        <button id="refresh" class="btn">Actualizar</button>
+      </div>
+      <canvas id="chart" width="800" height="220" aria-label="Gráfica de temperatura"></canvas>
+    </section>
+
+    <footer class="app__footer">
+      <span>Datos simulados · API Python</span>
+      <span id="mode">modo demo</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
